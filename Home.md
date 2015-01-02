@@ -14,7 +14,14 @@ Una volta creato il modello desiderato si inoltra premendo il bottone "Send ER".
 ### Oriented ER
 In questa fase viene visualizzato il modello ER orientato. Le relazioni vengono eliminate e sostituite con archi pesati mono o bidirezionali. 
 Questa trasformazione viene eseguita seguendo chiare e semplici regole che non lasciano spazio ad errori o ambiguità.
-Da questo passaggio in poi si fa forte 
+Da questo passaggio in poi si fa forte uso della libreria D3.JSe in particolare del metodo d3.layout.force. [vedi d3.layout.force()](https://github.com/mbostock/d3/wiki/Force-Layout)
+
+    var force = d3.layout.force()
+    .size([width, height])
+    .charge(-4800)  // se per grafi piu grandi all inizio si sovrappongono i nodi aumenta questo valore ancora fino            a raggiungere il risultato voluto
+    .linkDistance(function(l) { return l.target.type==="erd.normal" || l.target.type==="erd.key" ? distance*0.4 :  distance*1.3;})
+    .on("tick", tick); 
+
 
 
 
