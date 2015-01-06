@@ -15,7 +15,7 @@ Una volta creato il modello desiderato si inoltra premendo il bottone "Send ER".
 Il sistema fornisce al front-end un file in formato json in cui ci sono tutte le info relative alla struttura dello schema da visualizzare.
 In questa fase viene visualizzato il modello ER orientato. Le relazioni vengono eliminate e sostituite con archi pesati mono o bidirezionali. 
 Questa trasformazione viene eseguita seguendo chiare e semplici regole che non lasciano spazio ad errori o ambiguità.
-Da questo passaggio in poi si fa forte uso della libreria D3.JSe in particolare del metodo d3.layout.force. [vedi d3.layout.force()](https://github.com/mbostock/d3/wiki/Force-Layout)
+Da questo passaggio in poi si fa forte uso della libreria D3.JS e in particolare del metodo d3.layout.force. [vedi d3.layout.force()](https://github.com/mbostock/d3/wiki/Force-Layout)
 
     var force = d3.layout.force()
     .size([width, height])
@@ -71,8 +71,15 @@ Un esempio di codice json passato allo script è quello sotto riportato:
     ]
     }
 
-Cliccando sui link è possibile selezionarli o deselezionarli e questo permette di raggruppare entità connesse in un unico nodo. E' possibile in questo modo creare gruppi di due o più entità.
- 
+Cliccando sui link è possibile selezionarli o deselezionarli e questo permette di raggruppare entità connesse in un unico nodo. E' possibile in questo modo creare gruppi di due o più entità. 
 
+    link.enter().append("path")
+    .attr("class", "link ")
+    .style("marker-end",  function(d) { return "url(#" + d.kind + ")"; })
+    .on("dblclick", dbclickLink)
+    .on("click", onclickLink);
+
+
+ 
 
 
